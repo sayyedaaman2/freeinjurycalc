@@ -520,6 +520,10 @@ export function generateDamageCapContent(
     return `Under New Hampshire law, there are no statutory caps or legislative limits on general non-economic damages (pain and suffering) for standard passenger vehicle personal injury claims. Following landmark decisions by the New Hampshire Supreme Court (such as <em>Carson v. Maurer</em> and <em>Brannigan v. Usitalo</em>), statutory damage caps on personal injury torts were declared unconstitutional. Non-economic damages are evaluated based on injury severity, diagnostic evidence, medical treatment history, and impact on daily living. Illustrative calculation multipliers serve as modeling tools rather than statutory rules.`;
   }
 
+  if (stateName === "Kansas") {
+    return `Kansas enacted a statutory cap on non-economic damages (pain and suffering) under <strong>K.S.A. § 60-19a02</strong>, set at <strong>$350,000</strong> for causes of action accruing on or after July 1, 2022. However, the Kansas Supreme Court held this cap <strong>facially unconstitutional</strong> under Section 5 of the Kansas Constitution Bill of Rights in <em>Hilburn v. Enerpipe Ltd.</em>, 309 Kan. 1127, 442 P.3d 509 (2019). The Court ruled that the cap intrudes on the jury's constitutional determination of compensation owed to personal injury plaintiffs. As a result, the statutory cap is <strong>unenforceable for ordinary personal injury claims, including motor vehicle accidents</strong>. The statute remains published but has no operative effect. Medical malpractice and wrongful death actions are governed by separate statutory frameworks (K.S.A. § 60-3407 and § 60-1903).`;
+  }
+
   if (stateName === "Oklahoma") {
     return `Under Oklahoma law, there are no statutory caps or legislative limits on general non-economic damages (pain and suffering) for standard passenger vehicle personal injury claims. In <em>Beason v. I.E. Miller Services, Inc.</em> (2019 OK 28), the Oklahoma Supreme Court declared the statutory non-economic damages cap (23 O.S. § 61.2) unconstitutional. Non-economic damages are evaluated based on injury severity, treatment duration, diagnostic proof, and lifestyle impact. Multipliers used in software calculators serve as educational modeling tools rather than legal rules.`;
   }
@@ -1016,9 +1020,14 @@ export function generateSettlementExample(
   let multiplier = 2.5;
   let grossEconomic = medicalBills + lostWages;
   let painSuffering = medicalBills * multiplier;
-  
-  if (damageCap !== null && painSuffering > damageCap) {
-    painSuffering = damageCap;
+
+  // Kansas's non-economic cap was held facially unconstitutional in
+  // Hilburn v. Enerpipe Ltd., 309 Kan. 1127 (2019). Oregon's ORS 31.710
+  // cap applies only to wrongful-death claims, not standard car accidents.
+  const capNotEnforceable = stateSlug === "kansas" || stateSlug === "oregon";
+  const enforceableDamageCap = capNotEnforceable ? null : damageCap;
+  if (enforceableDamageCap !== null && painSuffering > enforceableDamageCap) {
+    painSuffering = enforceableDamageCap;
   }
   
   let grossSettlement = grossEconomic + painSuffering;
@@ -1934,6 +1943,8 @@ export function generateFAQs(
   if (damageCap !== null) {
     if (stateName === "Kansas") {
       damageCapText = `Kansas enacted a statutory cap on non-economic damages (pain and suffering) under K.S.A. § 60-19a02, currently set at $350,000 for causes of action accruing on or after July 1, 2022. However, the Kansas Supreme Court held this cap <strong>facially unconstitutional</strong> under Section 5 of the Kansas Constitution Bill of Rights in <em>Hilburn v. Enerpipe Ltd.</em>, 309 Kan. 1127, 442 P.3d 509 (2019). The Court ruled the cap intrudes upon the jury's determination of compensation owed to personal injury plaintiffs. As a result, the statutory cap is unenforceable for ordinary personal injury claims, including motor vehicle accidents. The statute remains published but has no operative effect. Medical malpractice and wrongful death actions are governed by separate statutory frameworks (K.S.A. § 60-3407 and § 60-1903).`;
+    } else if (stateName === "Oregon") {
+      damageCapText = `No. For standard personal injury and car accident claims against private motorists, Oregon does not impose a statutory cap on non-economic damages (pain and suffering). The $500,000 limit in <strong>ORS 31.710(1)</strong> applies only to <strong>wrongful-death</strong> actions. The statute was narrowed to wrongful-death claims by the 2021 Legislature (2021 c. 478 § 1) after the Oregon Supreme Court held in <em>Busch v. McInnis Waste Systems, Inc.</em>, 366 Or. 628, 468 P.3d 419 (2020), that applying the former cap to a severely injured personal-injury plaintiff violated the remedy clause of Article I, Section 10 of the Oregon Constitution. Even in wrongful-death cases, the cap remains subject to as-applied constitutional challenges.`;
     } else {
       damageCapText = `Yes. ${stateName} imposes statutory caps on certain non-economic damages, particularly under specific categories such as medical malpractice or against municipal government agencies. Under the code, these limits restrict general damages.`;
     }

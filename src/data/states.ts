@@ -230,7 +230,7 @@ export const statesData: Record<string, StateLaw> = {
     verbalThreshold: false,
     monetaryThreshold: 2000,
     damageCap: 350000,
-    damageCapExplanation: "Kansas caps pain and suffering damages at $350,000 for personal injury claims.",
+    damageCapExplanation: "Kansas enacted a $350,000 cap on non-economic damages (K.S.A. § 60-19a02), but the Kansas Supreme Court held the cap facially unconstitutional in Hilburn v. Enerpipe Ltd., 309 Kan. 1127 (2019). The cap is unenforceable for ordinary personal injury claims, including car accidents.",
     statuteOfLimitations: 2,
     explanation: "Kansas is a no-fault state requiring PIP coverage. To sue for pain and suffering, your medical bills must exceed $2,000 or the injury must involve permanent loss or disfigurement. Kansas follows the 50% modified comparative negligence bar (barred if 50% or more at fault)."
   },
@@ -503,7 +503,7 @@ export const statesData: Record<string, StateLaw> = {
     verbalThreshold: false,
     monetaryThreshold: null,
     damageCap: 500000,
-    damageCapExplanation: "Oregon has a $500,000 cap on non-economic damages in wrongful death actions, but generally no cap in standard personal injury claims.",
+    damageCapExplanation: "Oregon's $500,000 non-economic damages cap under ORS 31.710(1) applies only to wrongful-death actions; the 2021 Legislature narrowed the statute to wrongful death after Busch v. McInnis Waste Systems, Inc., 366 Or. 628 (2020). Standard personal injury and car accident claims are not subject to the cap.",
     statuteOfLimitations: 2,
     explanation: "Oregon operates under the 51% modified comparative negligence bar. Your fault must be 50% or less to recover damages, and your award will be reduced in proportion to your fault share."
   },

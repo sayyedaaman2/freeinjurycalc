@@ -142,7 +142,7 @@ export const stateLegalDetails: Record<string, LegalDetails> = {
     majorCity: "Wichita",
     courtName: "Kansas District Court",
     govDeadline: "1 year",
-    legalAuthority: "Kansas's no-fault PIP laws and statutory non-economic cap."
+    legalAuthority: "Kansas's no-fault PIP laws and the non-economic damages cap held unconstitutional in Hilburn v. Enerpipe Ltd."
   },
   kentucky: {
     statuteRef: "Kentucky Revised Statutes § 411.182",
