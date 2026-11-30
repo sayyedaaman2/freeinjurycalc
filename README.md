@@ -99,6 +99,6 @@ All commands are run from the project root directory:
 A custom sitemap generator script is included in the project history. If you add additional provinces or international regions to `src/data/states.ts`, you can update the sitemap contents by regenerating the URLs array and executing the sitemap writer:
 
 ```bash
-node .agents/scratch/generate_sitemap.js
+node scripts/generate-sitemap.js
 ```
-This updates `public/sitemap.xml` which is copied into the build output on compile.
+This updates `public/sitemap.xml`, which Astro copies into the build output. `npm run build` runs this generator before `astro build` so the deployed sitemap always matches the current routes.
